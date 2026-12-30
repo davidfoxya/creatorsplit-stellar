@@ -1,0 +1,33 @@
+{
+  "network": "stellar:testnet",
+  "tipXlm": "10",
+  "memo": "CreatorSplit tip #1",
+  "payer": "GBESA23M4PLQVPPCKAK72J5HM6FJ54YOXUVA24IIVS72DCIKDHJTJ2FX",
+  "recipients": [
+    {
+      "role": "Creator",
+      "sharePercent": 60,
+      "amountXlm": "6",
+      "address": "GAZIYG6NBIF2376PVFXXQSAHTKJNF4HL6EGJKIIYEOBKGKIDFZDVLG4K",
+      "balanceAfterXlm": "10006.0000000"
+    },
+    {
+      "role": "Editor",
+      "sharePercent": 25,
+      "amountXlm": "2.5",
+      "address": "GA3QEU7U5VD5SA3MCRP3V2TXYPXKWPOFOISR7AMGNVDICGSJCWZIELER",
+      "balanceAfterXlm": "10002.5000000"
+    },
+    {
+      "role": "Translator",
+      "sharePercent": 15,
+      "amountXlm": "1.5",
+      "address": "GA53UDZNEHMMGZP6JQTCPMPCUGKHHYKOEJWOJIPJIRUSUSNU6SEINKAE",
+      "balanceAfterXlm": "10001.5000000"
+    }
+  ],
+  "transactionHash": "d7def48c9e3fb6d8da9581da16127dd5e1fbe99b114673e871580994e134e231",
+  "ledger": 6524339,
+  "explorer": "https://stellar.expert/explorer/testnet/tx/d7def48c9e3fb6d8da9581da16127dd5e1fbe99b114673e871580994e134e231",
+  "createdAt": "2026-12-30T15:42:37.218Z"
+}

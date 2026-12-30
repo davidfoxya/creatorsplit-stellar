@@ -1,0 +1,21 @@
+{
+  "name": "creatorsplit-stellar",
+  "version": "0.1.0",
+  "description": "One tip on Stellar, split instantly to every contributor",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo.mjs",
+    "serve": "npx --yes serve public -l 4173"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreatorSplit — one tip, every contributor paid</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1020; --card:#151b33; --text:#eef1ff; --muted:#9aa6cc; --accent:#7c5cff; --ok:#2ee6a8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:radial-gradient(1000px 500px at 80% -10%, #2a1e63, var(--bg)); color:var(--text); }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: clamp(32px, 6vw, 54px); line-height:1.05; margin: 8px 0 12px; }
+  .tag { color:var(--ok); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
+  p.lead { color:var(--muted); font-size:18px; line-height:1.6; max-width: 640px; }
+  .card { background:var(--card); border:1px solid #26305a; border-radius:18px; padding:22px; margin-top:22px; }
+  label { display:block; color:var(--muted); font-size:14px; margin-bottom:8px; }
+  input[type=number] { width:160px; padding:10px 12px; border-radius:10px; border:1px solid #33407a; background:#0e1430; color:var(--text); font-size:18px; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid #232c52; }
+  .row:last-child { border-bottom:none; }
+  .role { font-weight:700; } .share { color:var(--muted); font-size:14px; }
+  .amt { font-size:22px; font-weight:800; color:var(--ok); }
+  .bar { height:10px; border-radius:99px; background:#0e1430; overflow:hidden; display:flex; margin-top:16px; }
+  .bar div:nth-child(1){background:#7c5cff}.bar div:nth-child(2){background:#2ee6a8}.bar div:nth-child(3){background:#ffb454}
+  code { word-break: break-all; color:#c9d2ff; font-size:13px; }
+  a { color:#a78bfa; }
+  .muted { color:var(--muted); font-size:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">Stellar Testnet · Live proof</div>
+  <h1>One tip.<br>Every contributor paid.</h1>
+  <p class="lead">CreatorSplit sends a single Stellar transaction that splits a fan's tip
+  between the creator, editor and translator — instantly, exactly, and verifiable on-chain.
+  No spreadsheet, no end-of-month payout run, no "trust me".</p>
+
+  <section class="card">
+    <label for="tip">Tip amount (XLM)</label>
+    <input id="tip" type="number" value="10" min="0" step="0.5">
+    <div class="bar"><div style="width:60%"></div><div style="width:25%"></div><div style="width:15%"></div></div>
+    <div id="rows"></div>
+  </section>
+
+  <section class="card">
+    <h2>Real testnet transaction</h2>
+    <p class="muted" id="proof">Loading proof…</p>
+  </section>
+
+  <p class="muted">Built for Stellar Hacks: Full Orbit. Testnet only — no real funds.
+  Run it yourself: <code>npm install &amp;&amp; npm run demo</code></p>
+</main>
+<script>
+  const team = [["Creator",60],["Editor",25],["Translator",15]];
+  const rows = document.getElementById("rows");
+  const tip = document.getElementById("tip");
+  function render() {
+    const total = Math.max(0, Number(tip.value) || 0);
+    rows.innerHTML = team.map(([role,pct]) =>
+      `<div class="row"><div><div class="role">${role}</div><div class="share">${pct}% of every tip</div></div>` +
+      `<div class="amt">${(total*pct/100).toFixed(4).replace(/0+$/,"").replace(/\.$/,"")} XLM</div></div>`).join("");
+  }
+  tip.addEventListener("input", render); render();
+
+  fetch("proof.json").then(r => r.json()).then(p => {
+    document.getElementById("proof").innerHTML =
+      `${p.tipXlm} XLM split in one transaction on ${p.network}.<br>` +
+      p.recipients.map(r => `${r.role}: +${r.amountXlm} XLM (${r.sharePercent}%)`).join(" · ") +
+      `<br>Tx: <a href="${p.explorer}" target="_blank" rel="noopener"><code>${p.transactionHash}</code></a>`;
+  }).catch(() => { document.getElementById("proof").textContent = "Run npm run demo to generate proof.json."; });
+</script>
+</body>
+</html>
